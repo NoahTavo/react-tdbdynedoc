@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Dashboard.css
+   Mise en page générale, en-tête et grille de modules.
+   ========================================================================== */
+
+/* --- Page --------------------------------------------------------------- */
+
+.dashboard {
+  min-height: 100vh;
+  padding: 30px;
+  box-sizing: border-box;
+  background: #f5f7fb;
+  color: #1e293b;
+}
+
+/* --- En-tête ------------------------------------------------------------ */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-right: 150px; /* laisse la place au bouton fixe */
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #0f172a;
+}
+
+.config-button {
+  /* Fixé à l'écran : reste visible quand on descend dans la page */
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 60;
+  padding: 9px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.config-button:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+/* --- Grille ------------------------------------------------------------- */
+
+.dashboard-grid {
+  width: 100%;
+  min-height: 500px;
+}
+
+/* Hors mode édition : on masque la poignée de redimensionnement */
+.dashboard-grid:not(.editing) .react-resizable-handle {
+  display: none;
+}
+
+/* En mode édition : contour pointillé pour indiquer que les modules bougent */
+.dashboard-grid.editing .category-card {
+  outline: 2px dashed #93c5fd;
+  outline-offset: -2px;
+}
+
+/* Module en cours de déplacement ou de redimensionnement : au premier plan */
+.dashboard-grid .react-draggable-dragging,
+.dashboard-grid .resizing {
+  z-index: 20;
+}
+
+/* Emplacement visible pendant le déplacement */
+.dashboard-grid .react-grid-item.react-grid-placeholder {
+  border-radius: 12px;
+  background: #3b82f6;
+  opacity: 0.2;
+}
+
+/* --- Mobile ------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 18px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .config-button {
+    top: 12px;
+    right: 12px;
+  }
+
+  .dashboard-header {
+    padding-right: 130px;
+  }
+}

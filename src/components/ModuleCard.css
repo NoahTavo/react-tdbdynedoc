@@ -1,0 +1,140 @@
+/* ==========================================================================
+   ModuleCard.css
+   Carte d'une catégorie et son contenu (liste des statuts, graphiques).
+   ========================================================================== */
+
+/* --- Carte -------------------------------------------------------------- */
+
+/* La carte est une colonne : en-tête, total, puis contenu qui prend le reste */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  box-sizing: border-box;
+  overflow: hidden; /* le contenu ne déborde jamais de la carte */
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* --- En-tête ------------------------------------------------------------ */
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+/* Curseur "main" uniquement quand le déplacement est possible */
+.category-card.editing .category-header {
+  cursor: grab;
+  user-select: none;
+}
+
+.category-header h2 {
+  flex: 1;
+  min-width: 0; /* permet au titre de rétrécir */
+  margin: 0;
+  overflow: hidden;
+  font-size: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* titre trop long : "..." */
+}
+
+.category-navigation {
+  display: flex;
+  gap: 6px;
+}
+
+.category-navigation button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.category-navigation button:hover {
+  background: #eff6ff;
+}
+
+/* --- Total de documents ------------------------------------------------- */
+
+.category-total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.category-total strong {
+  font-size: 26px;
+  color: #2563eb;
+}
+
+.category-total span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* --- Zone de contenu ----------------------------------------------------
+   Le contenu est placé en absolu dans un parent flexible : il prend ainsi
+   exactement l'espace restant, quelle que soit la taille de la carte.
+   ------------------------------------------------------------------------ */
+
+.category-content {
+  position: relative;
+  flex: 1;
+  min-height: 0; /* autorise la zone à rétrécir sous la taille de son contenu */
+}
+
+.category-content-inner {
+  position: absolute;
+  inset: 0; /* colle le contenu aux 4 bords de la zone */
+  overflow-y: auto; /* défilement si la liste est trop longue */
+}
+
+/* --- Liste des statuts -------------------------------------------------- */
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 2px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  font-size: 14px;
+  color: #475569;
+}
+
+.status-row:last-child {
+  border-bottom: none;
+}
+
+.status-row strong {
+  min-width: 28px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.07);
+  text-align: center;
+  color: #1e293b;
+}
+
+/* --- Graphiques --------------------------------------------------------- */
+
+.chart {
+  width: 100%;
+  height: 100%;
+}

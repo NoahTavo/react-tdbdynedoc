@@ -1,0 +1,9 @@
+/* ==========================================================================
+   index.css
+   Styles globaux de l'application.
+   ========================================================================== */
+
+body {
+  margin: 0; /* supprime la marge par défaut du navigateur */
+  font-family: Arial, sans-serif;
+}

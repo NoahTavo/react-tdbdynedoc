@@ -1,0 +1,36 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# Builds de production (React / Vite / Next.js)
+build/
+dist/
+.next/
+out/
+
+# Variables d'environnement (clés API, secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Fichiers de logs et cache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.cache/
+
+# Dossiers de tests et couverture
+coverage/
+
+# Fichiers système et éditeurs (IDE)
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
